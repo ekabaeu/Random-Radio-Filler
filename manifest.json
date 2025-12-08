@@ -1,0 +1,16 @@
+{
+  "manifest_version": 3,
+  "name": "Random Radio Filler",
+  "version": "1.0",
+  "description": "Mengisi semua grup radio button di halaman secara acak.",
+  "action": {
+    "default_popup": "popup.html"
+  },
+  "permissions": [
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "<all_urls>"
+  ]
+}
