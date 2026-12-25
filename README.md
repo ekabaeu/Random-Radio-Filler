@@ -1,62 +1,46 @@
 # Random Radio Filler
 
-A Chrome extension that automatically fills all radio button groups on a webpage with random selections.
+Ekstensi Chrome (Manifest V3) untuk mengisi semua grup radio button di halaman web secara acak, baik dengan satu klik maupun otomatis saat halaman di-refresh atau berpindah ke halaman berikutnya.
 
-## Description
+## Fitur
 
-Random Radio Filler is a lightweight Chrome extension designed to help users quickly fill out forms containing radio button groups. When activated, the extension identifies all radio button groups on the current webpage and randomly selects one option from each group. This is particularly useful for:
+- Deteksi otomatis grup radio button aktif (`input[type="radio"]` yang tidak `disabled`), terpisah per `<form>`.
+- Memicu event pengguna (`click` / `input` / `change`) sehingga kompatibel dengan formulir modern (React, Vue, Angular, dsb.).
+- **Auto isi (refresh / next halaman)** per situs:
+  - Berjalan otomatis saat halaman di-refresh atau navigasi ke halaman berikutnya.
+  - Mendeteksi radio button baru yang muncul secara dinamis (AJAX/SPA) tanpa menimpa jawaban yang sudah terisi.
+  - Indikator badge `ON` pada ikon ekstensi saat auto-isi aktif di tab tersebut.
+- Umpan balik status langsung di popup (tanpa `alert()` yang memblokir halaman).
+- Tidak mengumpulkan atau mengirim data ke server mana pun.
 
-- Testing forms
-- Quickly filling out surveys
-- Demonstrating form functionality
-- Randomizing selections in multiple-choice questionnaires
+## Instalasi
 
-## Features
+1. Clone atau download repositori ini.
+2. Buka Chrome dan akses `chrome://extensions`.
+3. Aktifkan **Developer mode** di pojok kanan atas.
+4. Klik **Load unpacked** lalu pilih folder repositori ini.
 
-- Automatically detects all radio button groups on a webpage
-- Randomly selects one option from each group
-- Simple one-click activation
-- Lightweight and fast
-- Works on all websites
-- Clean, modern interface
+## Penggunaan
 
-## Installation
-1. Download or clone this repository
-2. Open Chrome and navigate to `chrome://extensions`
-3. Enable "Developer mode" in the top right corner
-4. Click "Load unpacked"
-5. Select the folder containing this extension's files
+1. Buka halaman web yang memiliki radio button.
+2. Klik ikon **Random Radio Filler** di toolbar Chrome.
+3. Klik **Jalankan Pengisian Acak** untuk mengisi semua grup radio button secara acak saat itu juga.
+4. Aktifkan toggle **Auto isi (refresh / next)** jika ingin halaman di situs tersebut otomatis terisi setiap kali refresh atau pindah ke halaman berikutnya.
 
-## Usage
+## Struktur File
 
-1. Navigate to any webpage containing radio button groups
-2. Click the Random Radio Filler extension icon in the Chrome toolbar
-3. Click the "Jalankan Pengisian Acak" (Run Random Fill) button
-4. The extension will automatically fill all radio button groups with random selections
-5. A notification will confirm how many groups were filled
+- `manifest.json` — Konfigurasi ekstensi Manifest V3
+- `background.js` — Service worker untuk memperbarui indikator badge `ON` per tab
+- `popup.html` — Antarmuka popup ekstensi
+- `popup.js` — Logika tombol manual, toggle auto-isi per situs, dan status hasil
+- `content.js` — Logika pengisian radio button dan `MutationObserver` untuk navigasi dinamis
 
-## How It Works
+## Permission
 
-The extension works in three simple steps:
+- `activeTab` & `scripting` — Menjalankan skrip manual pada tab aktif jika tab dibuka sebelum ekstensi dimuat ulang.
+- `storage` — Menyimpan daftar situs yang mengaktifkan auto-isi secara lokal di browser.
+- `tabs` — Membaca hostname tab aktif untuk menampilkan status auto-isi dan badge `ON`.
 
-1. **Detection**: Finds all radio buttons on the page and groups them by their `name` attribute
-2. **Selection**: Randomly selects one radio button from each group
-3. **Activation**: Checks the selected radio buttons and displays a completion notification
+## Keterbatasan
 
-## Files
-
-- `manifest.json` - Extension configuration and metadata
-- `popup.html` - User interface for the extension popup
-- `popup.js` - Handles user interactions and triggers the content script
-- `content.js` - Contains the core logic for finding and filling radio buttons
-
-## Permissions
-
-- `activeTab`: To access the currently active tab when the extension is used
-- `scripting`: To inject and execute the content script on webpages
-- `host_permissions`: To run on all websites (`<all_urls>`)
-
-## Privacy
-
-This extension does not collect, store, or transmit any personal data. All processing happens locally on your device, and no information is sent to external servers.
-
+- Hanya memproses `input[type="radio"]` di frame utama (belum termasuk `<iframe>` atau custom radio berbasis `role="radio"` seperti Google Forms).
